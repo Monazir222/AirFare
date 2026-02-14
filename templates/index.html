@@ -1,0 +1,41 @@
+{% extends 'app.html' %}
+{% block content %}
+
+<!-- Hero Section -->
+<div class="container-fluid p-0" style="height: 100vh; background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1950&q=80') no-repeat center center; background-size: cover;">
+    <div class="d-flex flex-column justify-content-center align-items-center text-center h-100" style="background-color: rgba(0,0,0,0.5);">
+        <h1 class="display-3 text-white fw-bold mb-3">Fly High with AirFare</h1>
+        <p class="lead text-white mb-4">Book your flights easily, compare prices, and travel the world!</p>
+        
+        <div class="d-flex gap-3">
+            <a href="/login" class="btn btn-lg btn-primary shadow">Login</a>
+            <a href="/register" class="btn btn-lg btn-outline-light shadow">Register</a>
+        </div>
+    </div>
+</div>
+
+<!-- Optional Features Section -->
+<div class="container my-5">
+    <div class="row text-center">
+        <div class="col-md-4 mb-4">
+            <div class="card p-3 h-100 shadow-sm">
+                <h5 class="card-title">Best Prices</h5>
+                <p class="card-text">Compare hundreds of airlines to find the cheapest fares.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card p-3 h-100 shadow-sm">
+                <h5 class="card-title">Easy Booking</h5>
+                <p class="card-text">Simple and fast booking process, save time and hassle.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card p-3 h-100 shadow-sm">
+                <h5 class="card-title">24/7 Support</h5>
+                <p class="card-text">Our support team is available anytime to help you.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

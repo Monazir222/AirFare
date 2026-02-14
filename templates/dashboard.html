@@ -1,0 +1,41 @@
+{% extends 'app.html' %}
+{% block content %}
+
+<!-- Dashboard Header -->
+<div class="container-fluid p-0 mb-5" style="height: 250px; background: url('https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1950&q=80') no-repeat center center; background-size: cover;">
+    <div class="d-flex justify-content-center align-items-center h-100" style="background-color: rgba(0,0,0,0.5);">
+        <h1 class="text-white display-4 fw-bold">AirFare Dashboard</h1>
+    </div>
+</div>
+
+<div class="container my-5">
+  <div class="row">
+    <!-- User Info -->
+    <div class="col-md-4 mb-4">
+      <div class="card shadow-lg border-0" style="border-radius: 15px; background: linear-gradient(145deg, #e0f7fa, #ffffff);">
+        <div class="card-body text-center">
+            <img src="https://img.icons8.com/fluency/96/000000/user-male-circle.png" alt="User Icon" class="mb-3" style="width: 80px;">
+            <h4 class="card-title">Welcome, {{ user[1] }}!</h4>
+            <p class="card-text"><strong>Email:</strong> {{ user[2] }}</p>
+            <a href="/logout" class="btn btn-danger mt-3 w-100">Logout</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- React App -->
+    <div class="col-md-8 mb-4">
+      <div class="card shadow-lg border-0" style="border-radius: 15px;">
+        <div class="card-body">
+          <h4 class="card-title mb-3">Flight Prediction</h4>
+          <iframe src="http://localhost:5173/" 
+                  width="100%" 
+                  height="650px" 
+                  style="border:1px solid #ccc; border-radius: 10px; box-shadow: inset 0 0 10px rgba(0,0,0,0.1);">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

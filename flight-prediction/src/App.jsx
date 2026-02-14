@@ -1,5 +1,3 @@
-// src/FlightPricePredictor.js
-
 import React, { useState } from 'react';
 import axios from 'axios';
 
@@ -34,21 +32,41 @@ function FlightPricePredictor() {
     }
   };
 
+  const inputStyle = {
+    width: '100%',
+    padding: '0.5rem',
+    borderRadius: '8px',
+    border: '1px solid #ccc',
+    marginTop: '0.25rem',
+    fontSize: '1rem',
+  };
+
+  const cardStyle = {
+    backgroundColor: '#ffffff',
+    padding: '2rem',
+    borderRadius: '15px',
+    boxShadow: '0 5px 20px rgba(0,0,0,0.1)',
+    width: '100%',
+    maxWidth: '650px',
+  };
+
   return (
-    <div className="min-h-screen bg-gray-100 flex flex-col items-center py-10">
-      <h1 className="text-3xl font-semibold text-blue-700 mb-8">Flight Price Prediction</h1>
+    <div style={{
+      minHeight: '100vh',
+      background: 'linear-gradient(to right, #e0f7fa, #ffffff)',
+      padding: '2rem',
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center'
+    }}>
       
-      <form onSubmit={handleSubmit} className="bg-white shadow-md rounded-lg p-8 w-full max-w-lg space-y-6">
-        
-        {/* Airline Field */}
-        <div className="space-y-2 w-full">
-          <label className="block text-sm font-medium text-gray-700">Airline</label>
-          <select
-            name="airline"
-            value={formData.airline}
-            onChange={handleChange}
-            className="block w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-blue-500"
-          >
+      <h1 style={{ fontSize: '2rem', color: '#1e3a8a', marginBottom: '2rem' }}>Flight Price Prediction</h1>
+
+      <form onSubmit={handleSubmit} style={cardStyle}>
+        {/* Airline */}
+        <div style={{ marginBottom: '1rem' }}>
+          <label>Airline</label>
+          <select name="airline" value={formData.airline} onChange={handleChange} style={inputStyle}>
             <option value="">Select Airline</option>
             <option value="SpiceJet">SpiceJet</option>
             <option value="AirAsia">AirAsia</option>
@@ -59,15 +77,10 @@ function FlightPricePredictor() {
           </select>
         </div>
 
-        {/* Source City Field */}
-        <div className="space-y-2 w-full">
-          <label className="block text-sm font-medium text-gray-700">Source City</label>
-          <select
-            name="source_city"
-            value={formData.source_city}
-            onChange={handleChange}
-            className="block w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-blue-500"
-          >
+        {/* Source City */}
+        <div style={{ marginBottom: '1rem' }}>
+          <label>Source City</label>
+          <select name="source_city" value={formData.source_city} onChange={handleChange} style={inputStyle}>
             <option value="">Select Source City</option>
             <option value="Delhi">Delhi</option>
             <option value="Mumbai">Mumbai</option>
@@ -78,15 +91,10 @@ function FlightPricePredictor() {
           </select>
         </div>
 
-        {/* Departure Time Field */}
-        <div className="space-y-2 w-full">
-          <label className="block text-sm font-medium text-gray-700">Departure Time</label>
-          <select
-            name="departure_time"
-            value={formData.departure_time}
-            onChange={handleChange}
-            className="block w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-blue-500"
-          >
+        {/* Departure Time */}
+        <div style={{ marginBottom: '1rem' }}>
+          <label>Departure Time</label>
+          <select name="departure_time" value={formData.departure_time} onChange={handleChange} style={inputStyle}>
             <option value="">Select Departure Time</option>
             <option value="Evening">Evening</option>
             <option value="Early_Morning">Early Morning</option>
@@ -97,15 +105,10 @@ function FlightPricePredictor() {
           </select>
         </div>
 
-        {/* Stops Field */}
-        <div className="space-y-2 w-full">
-          <label className="block text-sm font-medium text-gray-700">Stops</label>
-          <select
-            name="stops"
-            value={formData.stops}
-            onChange={handleChange}
-            className="block w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-blue-500"
-          >
+        {/* Stops */}
+        <div style={{ marginBottom: '1rem' }}>
+          <label>Stops</label>
+          <select name="stops" value={formData.stops} onChange={handleChange} style={inputStyle}>
             <option value="">Select Stops</option>
             <option value="zero">Zero</option>
             <option value="one">One</option>
@@ -113,15 +116,10 @@ function FlightPricePredictor() {
           </select>
         </div>
 
-        {/* Arrival Time Field */}
-        <div className="space-y-2 w-full">
-          <label className="block text-sm font-medium text-gray-700">Arrival Time</label>
-          <select
-            name="arrival_time"
-            value={formData.arrival_time}
-            onChange={handleChange}
-            className="block w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-blue-500"
-          >
+        {/* Arrival Time */}
+        <div style={{ marginBottom: '1rem' }}>
+          <label>Arrival Time</label>
+          <select name="arrival_time" value={formData.arrival_time} onChange={handleChange} style={inputStyle}>
             <option value="">Select Arrival Time</option>
             <option value="Night">Night</option>
             <option value="Morning">Morning</option>
@@ -132,15 +130,10 @@ function FlightPricePredictor() {
           </select>
         </div>
 
-        {/* Destination City Field */}
-        <div className="space-y-2 w-full">
-          <label className="block text-sm font-medium text-gray-700">Destination City</label>
-          <select
-            name="destination_city"
-            value={formData.destination_city}
-            onChange={handleChange}
-            className="block w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-blue-500"
-          >
+        {/* Destination City */}
+        <div style={{ marginBottom: '1rem' }}>
+          <label>Destination City</label>
+          <select name="destination_city" value={formData.destination_city} onChange={handleChange} style={inputStyle}>
             <option value="">Select Destination City</option>
             <option value="Delhi">Delhi</option>
             <option value="Mumbai">Mumbai</option>
@@ -151,45 +144,54 @@ function FlightPricePredictor() {
           </select>
         </div>
 
-        {/* Class Field */}
-        <div className="space-y-2 w-full">
-          <label className="block text-sm font-medium text-gray-700">Class</label>
-          <select
-            name="class"
-            value={formData.class}
-            onChange={handleChange}
-            className="block w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-blue-500"
-          >
+        {/* Class */}
+        <div style={{ marginBottom: '1rem' }}>
+          <label>Class</label>
+          <select name="class" value={formData.class} onChange={handleChange} style={inputStyle}>
             <option value="">Select Class</option>
             <option value="Economy">Economy</option>
             <option value="Business">Business</option>
           </select>
         </div>
 
-        {/* Departure Date Field */}
-        <div className="space-y-2 w-full">
-          <label className="block text-sm font-medium text-gray-700">Departure Date</label>
-          <input
-            type="date"
-            name="departure_date"
-            min={new Date().toISOString().split('T')[0]}
-            value={formData.departure_date}
-            onChange={handleChange}
-            className="block w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-blue-500"
-          />
+        {/* Departure Date */}
+        <div style={{ marginBottom: '1rem' }}>
+          <label>Departure Date</label>
+          <input type="date" name="departure_date" value={formData.departure_date}
+                 onChange={handleChange}
+                 min={new Date().toISOString().split('T')[0]}
+                 style={inputStyle} />
         </div>
 
-        <button
-          type="submit"
-          className="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition duration-300"
-        >
+        {/* Submit */}
+        <button type="submit" style={{
+          padding: '0.75rem',
+          backgroundColor: '#1e3a8a',
+          color: '#fff',
+          border: 'none',
+          borderRadius: '8px',
+          fontSize: '1rem',
+          cursor: 'pointer'
+        }}>
           Predict
         </button>
       </form>
 
+      {/* Prediction */}
       {prediction !== null && (
-        <div className="mt-6 p-4 bg-green-100 rounded-lg text-green-700">
-          <h2 className="text-xl font-semibold">Your Flight Price: ₹{prediction}</h2>
+        <div style={{
+          marginTop: '2rem',
+          padding: '1.5rem',
+          backgroundColor: '#d1fae5',
+          color: '#065f46',
+          borderRadius: '12px',
+          boxShadow: '0 5px 15px rgba(0,0,0,0.1)',
+          width: '100%',
+          maxWidth: '650px',
+          textAlign: 'center'
+        }}>
+          <h2 style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>Your Flight Price</h2>
+          <p style={{ fontSize: '1.25rem' }}>₹{prediction}</p>
         </div>
       )}
     </div>
